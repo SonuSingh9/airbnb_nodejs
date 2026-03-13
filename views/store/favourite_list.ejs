@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/nav') %>
+  <main class="container mx-auto p-8 mt-10">
+    <h2 class="text-3xl text-red-500 font-bold text-center mb-8">
+      Here are our favourite homes:
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% favouriteHomes.forEach(home => { %>
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300" style="border-radius:1rem; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.10);">
+          <img src="<%= home.photoUrl %>" alt="<%= home.houseName %>" style="width:100%; height:200px; object-fit:cover;" />
+          <div style="padding:1rem;">
+            <h3 style="font-size:1.25rem; font-weight:700; color:#1f2937; margin-bottom:0.5rem;"><%= home.houseName %></h3>
+            <p style="color:#6b7280; margin-bottom:0.25rem;">📍 <%= home.location %></p>
+            <p style="color:#6b7280; margin-bottom:0.25rem;">💰 ₹<%= home.price %> / night</p>
+            <p style="color:#f59e0b; font-weight:600; margin-bottom:0.75rem;">⭐ <%= home.rating %> / 5</p>
+             <form action="/favourites/delete/<%= home.id %>" method="POST">
+          <button type="submit" style="background:#ef4444; color:#fff; border:none; border-radius:0.6rem; padding:0.6rem 1rem; font-weight:600; cursor:pointer; width:100%;">🗑 Remove from favourites</button>
+        </form>
+            <!-- <button style="background:#ff5a5f; color:#fff; border:none; border-radius:0.6rem; padding:0.6rem 1rem; font-weight:600; cursor:pointer;">Book Now</button> -->
+          </div>
+        </div>
+       
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Scan HTML templates for utility classes */
+@source "../views/**/*.{html,ejs}";
