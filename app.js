@@ -3,9 +3,16 @@ const app = express();
 const path = require('path');
 const storeRouter = require('./routes/storeRouter')
 const hostRouter = require('./routes/hostRouter');
-const errorColtroller = require('./controllers/errors')
+const errorColtroller = require('./controllers/errors');
+const rootDir = require('./utils/pathUtil');
+const { mongoConnect } = require('./utils/databaseUtils');
+// db.execute('SELECT * FROM homes').then(([rows, fields]) => {
+//     console.log("Getting from db", rows);
+// })
+// .catch(error => {
+//     console.log("Error while reading from records", error);
+// })
 
-const rootDir = require('./utils/pathUtil')
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(rootDir, 'views'))
@@ -27,6 +34,9 @@ app.use(errorColtroller.pageNotFound);
 
 
 const PORT = 3000;
-app.listen(PORT, ((
+mongoConnect(client => {
+    console.log(client);
+    app.listen(PORT, ((
     console.log(`Server is running on address http://localhost:${PORT}`)
 )))
+})
