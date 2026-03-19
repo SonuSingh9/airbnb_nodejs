@@ -1,4 +1,4 @@
-
+const {getDb} = require('../utils/databaseUtils')
 const db = require('../utils/databaseUtils');
 
 module.exports = class Home{
@@ -13,17 +13,7 @@ module.exports = class Home{
     }
      
     saveAll(){
-        if(this.id){
-            // Update existing home record in db
-            return db.execute("UPDATE homes SET houseName = ?, price = ?, location = ?, rating = ?, photoUrl = ?, description = ? WHERE id = ?",
-            [this.houseName, this.price, this.location, this.rating, this.photoUrl, this.description, this.id]
-            )
-        }else{
-            // Insert new home record to db
-        return db.execute('INSERT INTO homes (houseName, price, location, rating, photoUrl, description) VALUES (?, ?, ?, ?, ?, ?)', 
-        [this.houseName, this.price, this.location, this.rating, this.photoUrl, this.description]
-       )
-        }
+       const db = getDB();
     }
 
     static fetchAll(){

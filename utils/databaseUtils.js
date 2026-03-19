@@ -1,30 +1,30 @@
-const { MongoClient } = require("mongodb");
+const mongodb = require('mongodb');
+const { get } = require('mongoose');
 
-const MONGO_URL = "mongodb+srv://mrsonukumar470_db_user:sg6JDDI2QGeh5e8S@airbnb.rrgm4ij.mongodb.net/my-app?retryWrites=true&w=majority";
+const mongoClient = mongodb.MongoClient;
+
+// Local MongoDB URL
+const MONGO_URL = "mongodb://127.0.0.1:27017";
 
 let _db;
 
 const mongoConnect = (callback) => {
-  MongoClient.connect(MONGO_URL)
-    .then(client => {
-      console.log("✅ MongoDB Connected");
-
-      _db = client.db(); // default DB
+  mongoClient.connect(MONGO_URL)
+    .then((client) => {
       callback();
+      _db = client.db('airbnb');
     })
-    .catch(err => {
-      console.log("❌ Connection Failed:", err.message);
+    .catch((error) => {
+      console.log("❌ Error connecting to MongoDb", error);
     });
 };
 
-const getDb = () => {
-  if (!_db) {
-    throw "No database found!";
+const getDB = () => {
+  if(!_db){
+    throw new Error("Mongo not connected");
   }
   return _db;
-};
+}
 
-module.exports = {
-  mongoConnect,
-  getDb
-};
+exports.mongoConnect = mongoConnect;
+exports.getDB = getDB;

@@ -34,9 +34,9 @@ app.use(errorColtroller.pageNotFound);
 
 
 const PORT = 3000;
-mongoConnect(client => {
-    console.log(client);
-    app.listen(PORT, ((
-    console.log(`Server is running on address http://localhost:${PORT}`)
-)))
+mongoConnect(() => {
+    console.log("✅ Connected to Local MongoDB");
+    app.listen(PORT, () => {
+        console.log(`Server is running on address http://localhost:${PORT}`);
+    });
 })
